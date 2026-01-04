@@ -1,0 +1,13 @@
+{
+  "permissions": {
+    "allow": [
+      "Skill(beads:init)",
+      "Bash(bd list)",
+      "Bash(bd version:*)",
+      "Bash(bd stats:*)",
+      "Bash(echo:*)",
+      "Bash(bd create:*)",
+      "Bash(bd close:*)"
+    ]
+  }
+}

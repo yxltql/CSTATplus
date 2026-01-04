@@ -1,0 +1,101 @@
+[project]
+name = "cstat-pytorch"
+version = "2.0.0"
+description = "CSTAT+ - 水文连通性空间模式分析工具 (PyTorch版本)"
+authors = [
+    {name = "Feng Yu", email = "yu172@purdue.edu"},
+    {name = "Jonathan M. Harbor", email = "harbor@purdue.edu"},
+    {name = "Jacob", email = "jacob@example.com"}  # PyTorch 版本作者
+]
+readme = "README.md"
+license = {text = "Apache-2.0"}
+requires-python = ">=3.8"
+keywords = ["hydrology", "connectivity", "spatial-analysis", "GPU", "PyTorch"]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Intended Audience :: Science/Research",
+    "License :: OSI Approved :: Apache Software License",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.8",
+    "Programming Language :: Python :: 3.9",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Topic :: Scientific/Engineering :: GIS",
+    "Topic :: Scientific/Engineering :: Hydrology",
+]
+
+dependencies = [
+    # 核心科学计算
+    "numpy>=1.20.0",
+    "pandas>=1.3.0",
+    "scipy>=1.7.0",
+
+    # 深度学习框架
+    "torch>=2.0.0",
+
+    # 地理数据处理 (rasterio 更易安装)
+    "rasterio>=1.3.0",
+]
+
+[project.optional-dependencies]
+gdal = [
+    # 如果 prefer gdal，安装此选项
+    "gdal>=3.0.0",
+]
+
+gui-pyqt6 = [
+    # 使用 PyQt6 GUI (推荐，已安装)
+    "PyQt6>=6.0.0",
+]
+
+gui-pyqt5 = [
+    # 使用 PyQt5 GUI
+    "PyQt5>=5.15.0",
+]
+
+dev = [
+    "pytest>=7.0.0",
+    "black>=22.0.0",
+    "flake8>=4.0.0",
+    "mypy>=0.950",
+]
+
+docs = [
+    "sphinx>=4.5.0",
+    "sphinx-rtd-theme>=1.0.0",
+]
+
+[project.urls]
+Homepage = "https://github.com/your-org/cstat-pytorch"
+Documentation = "https://cstat-pytorch.readthedocs.io"
+Repository = "https://github.com/your-org/cstat-pytorch"
+Issues = "https://github.com/your-org/cstat-pytorch/issues"
+
+[project.scripts]
+cstat-omni = "code_pytorch.CSTAT_OMNI_pytorch:main"
+cstat-topo = "code_pytorch.CSTAT_TOPO_pytorch:main"
+cstat-gui = "code_pytorch.cstat_gui:main"
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["code_pytorch"]
+
+[tool.black]
+line-length = 100
+target-version = ["py38", "py39", "py310", "py311", "py312"]
+
+[tool.mypy]
+python_version = "3.8"
+warn_return_any = true
+warn_unused_configs = true
+disallow_untyped_defs = false
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+python_files = ["test_*.py"]
+python_classes = ["Test*"]
+python_functions = ["test_*"]
